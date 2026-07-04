@@ -1,0 +1,14 @@
+[
+    {
+        "title":"HTML",
+        "description":"Build webpage structure."
+    },
+    {
+        "title":"CSS",
+        "description":"Design beautiful webpages."
+    },
+    {
+        "title":"JavaScript",
+        "description":"Add interactivity."
+    }
+]
