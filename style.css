@@ -8,7 +8,7 @@
 
 /* Body */
 body {
-    background-color: #f4f4f4;
+    background-color: #AA1C41;
     color: #333;
 }
 
@@ -17,8 +17,8 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #0077cc;
-    color: white;
+    background: #FFE8B4;
+    color: #5E244E;
     padding: 15px 40px;
 }
 
@@ -33,7 +33,7 @@ nav ul li {
 
 nav ul li a {
     text-decoration: none;
-    color: white;
+    color: #5E244E;
     font-weight: bold;
 }
 
@@ -54,7 +54,7 @@ nav ul li a {
     transition:background-image 0.8s ease-in-out;
 }
 
-/* Dark overlay so text is readable */
+/* Dark overlay */
 .hero::before{
     content:"";
     position:absolute;
@@ -87,10 +87,11 @@ nav ul li a {
     gap: 20px;
     padding: 50px 20px;
     flex-wrap: wrap;
+   
 }
 
 .card {
-    background: white;
+    background:#FFE8B4;
     width: 280px;
     padding: 20px;
     border-radius: 10px;
@@ -104,8 +105,8 @@ nav ul li a {
 
 /* Footer */
 footer {
-    background: #0077cc;
-    color: white;
+    background: #FFE8B4;
+    color: #5E244E;
     text-align: center;
     padding: 20px;
 }
@@ -181,8 +182,8 @@ footer {
 .question{
     width:100%;
     padding:15px;
-    background:#0077cc;
-    color:white;
+    background:#FFE8B4;
+    color:#5E244E;
     border:none;
     text-align:left;
     cursor:pointer;
@@ -192,7 +193,8 @@ footer {
 .answer{
     display:none;
     padding:15px;
-    border:1px solid #ddd;
+    border:1px solid #dddddd;
+    color: white;
 }
 
 #courses{
