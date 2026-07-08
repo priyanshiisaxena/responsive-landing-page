@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RESPONSIVE LANDING PAGE</title>
+    <title>Priyanshi.dev | Responsive Landing Page</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Navigation Bar -->
     <nav>
-        <h2>MyWebsite</h2>
+        <h2>Priyanshi.dev</h2>
         <ul>
             <li><a href="#">Home</a></li>
             <li><a href="#">About</a></li>
@@ -23,10 +23,24 @@
 <section class="hero" id="hero">
 
     <div class="hero-content">
-        <h1><h1>Welcome to My Responsive Landing Page</h1></h1>
-        <p>Learn HTML, CSS and JavaScript with practical projects.</p>
+       <h1>Build Responsive Websites with HTML, CSS & JavaScript</h1>
 
-        <button id="themeBtn">Dark Mode</button>
+<p>
+Creating responsive websites and full-stack web applications
+using HTML, CSS, JavaScript, Node.js and MongoDB.
+</p>
+
+<div class="hero-buttons">
+
+<button id="themeBtn">
+🌙 Dark Mode
+</button>
+
+<a href="#features" class="btn">
+Explore Features
+</a>
+
+</div>
     </div>
 
 </section>
@@ -34,21 +48,24 @@
    
 
     <!-- Features Section -->
-    <section class="features">
-        <div class="card">
-            <h3>HTML5</h3>
-            <p>Build the structure of webpages.</p>
-        </div>
+    <section class="features" id="features">
+      <div class="card">
+    <div class="icon">💻</div>
+    <h3>HTML5</h3>
+    <p>Build the structure of modern and semantic web pages.</p>
+</div>
 
-        <div class="card">
-            <h3>CSS3</h3>
-            <p>Design responsive and beautiful websites.</p>
-        </div>
+<div class="card">
+    <div class="icon">🎨</div>
+    <h3>CSS3</h3>
+    <p>Create responsive layouts and attractive user interfaces.</p>
+</div>
 
-        <div class="card">
-            <h3>JavaScript</h3>
-            <p>Add interactivity to your website.</p>
-        </div>
+<div class="card">
+    <div class="icon">⚡</div>
+    <h3>JavaScript</h3>
+    <p>Add dynamic features, animations and interactivity.</p>
+</div>
     </section>
 
     <!-- FAQ Section -->
@@ -82,12 +99,54 @@
 
 <section id="courses">
 
+    <h2 class="section-title">Popular Courses</h2>
+
+</section>
+
+<section id="contact" class="contact">
+
+    <h2>Contact Us</h2>
+
+    <form id="contactForm">
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter your name"
+            required
+        >
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <textarea
+            id="message"
+            placeholder="Enter your message"
+            required
+        ></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
 </section>
 
     <!-- Footer -->
-    <footer>
-        <p>© 2026 MyWebsite. All Rights Reserved.</p>
-    </footer>
+   <footer>
+
+    <h2>Priyanshi.dev</h2>
+
+    <p>Responsive Web Development Project</p>
+
+    <p>Built using HTML • CSS • JavaScript • Node.js • Express.js</p>
+
+    <p>© 2026 Priyanshi Saxena</p>
+
+</footer>
 
     <script src="script.js"> </script>
 </body>

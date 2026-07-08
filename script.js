@@ -76,4 +76,40 @@ fetch("data.json")
 
     });
 
+})
+.catch(error => console.log(error));
+// Contact Form API
+
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", async function (e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+
+    const response = await fetch("http://localhost:5000/contact", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            name,
+            email,
+            message
+        })
+
+    });
+
+    const data = await response.json();
+
+    alert(data.message);
+
+    contactForm.reset();
+
 });
