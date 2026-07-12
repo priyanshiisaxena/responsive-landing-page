@@ -1,74 +1,116 @@
 const express = require("express");
 const cors = require("cors");
-
+const mongoose = require("mongoose");
+const Contact = require("./models/Contact");
+const User = require("./models/User");
 const app = express();
 
 app.use(cors());
 app.use(express.json());
-
-// Temporary storage
-let contacts = [];
-let users = [];
+mongoose.connect("mongodb://127.0.0.1:27017/responsiveLandingDB")
+.then(() => {
+    console.log("MongoDB connected successfully");
+})
+.catch((error) => {
+    console.log("MongoDB connection error:", error);
+});
 
 // Home Route
-app.get("/", (req, res) => {
-    res.send("Server is running successfully!");
+app.get("/contacts", async (req, res) => {
+
+    const contacts = await Contact.find();
+
+    res.json(contacts);
+
 });
 
 // Contact Form API
-app.post("/contact", (req, res) => {
+app.post("/contact", async (req, res) => {
 
-    const { name, email, message } = req.body;
+    try {
 
-    const newContact = {
-        id: contacts.length + 1,
-        name,
-        email,
-        message
-    };
+        const { name, email, message } = req.body;
 
-    contacts.push(newContact);
+        const newContact = new Contact({
+            name,
+            email,
+            message
+        });
 
-    res.status(201).json({
-        success: true,
-        message: "Contact submitted successfully!",
-        data: newContact
-    });
+        await newContact.save();
+
+        res.status(201).json({
+            success: true,
+            message: "Contact submitted successfully!",
+            data: newContact
+        });
+
+    } catch (error) {
+
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+
+    }
 
 });
 
 // View all contacts
-app.get("/contacts", (req, res) => {
-    res.json(contacts);
+app.get("/contacts", async (req, res) => {
+    try {
+        const contacts = await Contact.find();
+
+        res.json(contacts);
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
 });
-
 // User Registration API
-app.post("/register", (req, res) => {
+app.post("/register", async (req, res) => {
+    try {
+        const { name, email, password } = req.body;
 
-    const { name, email, password } = req.body;
+        const newUser = new User({
+            name,
+            email,
+            password
+        });
 
-    const newUser = {
-        id: users.length + 1,
-        name,
-        email,
-        password
-    };
+        await newUser.save();
 
-    users.push(newUser);
+        res.status(201).json({
+            success: true,
+            message: "User registered successfully!",
+            data: newUser
+        });
 
-    res.status(201).json({
-        success: true,
-        message: "User registered successfully!",
-        data: newUser
-    });
-
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
 });
 
 // View all registered users
-app.get("/users", (req, res) => {
-    res.json(users);
-});
+app.get("/users", async (req, res) => {
+    try {
+        const users = await User.find();
 
+        res.json(users);
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+});
 const PORT = 5000;
 
 app.listen(PORT, () => {
